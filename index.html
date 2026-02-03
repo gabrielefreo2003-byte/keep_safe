@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <title>Daily Tracker</title>
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/litepicker/dist/css/litepicker.css" />
+</head>
+
+<body>
+
+<h1>Daily Tracker</h1>
+
+<div style="display: flex; gap: 20px;">
+
+  <!-- Calendario a sinistra -->
+  <div id="calendarPanel" style="flex: 1;">
+    <h3>Seleziona un giorno</h3>
+    <div id="calendar"></div>
+  </div>
+
+  <!-- Lista sintomi al centro -->
+  <div id="symptomsPanel" style="flex: 1; border-left: 1px solid #ccc; padding-left: 10px;">
+    <div id="dayInfo">Seleziona un giorno per vedere i sintomi</div>
+  </div>
+
+  <!-- Pannello dettagli a destra -->
+  <div id="detailPanel" style="flex: 1; border-left: 1px solid #ccc; padding-left: 10px;">
+    <h3>Dettagli sintomo</h3>
+    <div id="detailContent">Seleziona un sintomo per vedere i dettagli</div>
+  </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/litepicker/dist/bundle.js" defer></script>
+<script src="script.js" defer></script>
+
+</body>
+</html>

@@ -1,0 +1,12 @@
+/* Evidenzia i giorni con sintomi */
+.litepicker .highlight-day {
+  background-color: #ffe08a !important;
+  border: 2px solid #ff9800 !important;
+  border-radius: 50% !important;
+}
+
+/* Assicura che il numero resti centrato */
+.litepicker .highlight-day > span,
+.litepicker .highlight-day > button {
+  border-radius: 50% !important;
+}
