@@ -5,35 +5,62 @@
   <title>Daily Tracker</title>
 
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/litepicker/dist/css/litepicker.css" />
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+    }
+
+    .highlight-day {
+      background-color: yellow !important;
+      border-radius: 50% !important;
+    }
+
+    label {
+      display: block;
+      margin: 4px 0;
+    }
+
+    #layout {
+      display: flex;
+      gap: 20px;
+    }
+
+    #symptomsPanel, #detailPanel {
+      border-left: 1px solid #ccc;
+      padding-left: 10px;
+    }
+  </style>
 </head>
 
 <body>
 
 <h1>Daily Tracker</h1>
 
-<div style="display: flex; gap: 20px;">
+<div id="layout">
 
-  <!-- Calendario a sinistra -->
-  <div id="calendarPanel" style="flex: 1;">
+  <!-- Calendario -->
+  <div style="flex: 1;">
     <h3>Seleziona un giorno</h3>
-    <div id="calendar"></div>
+    <input id="calendar" />
   </div>
 
-  <!-- Lista sintomi al centro -->
-  <div id="symptomsPanel" style="flex: 1; border-left: 1px solid #ccc; padding-left: 10px;">
+  <!-- Lista sintomi -->
+  <div id="symptomsPanel" style="flex: 1;">
     <div id="dayInfo">Seleziona un giorno per vedere i sintomi</div>
   </div>
 
-  <!-- Pannello dettagli a destra -->
-  <div id="detailPanel" style="flex: 1; border-left: 1px solid #ccc; padding-left: 10px;">
+  <!-- Dettagli sintomo -->
+  <div id="detailPanel" style="flex: 1;">
     <h3>Dettagli sintomo</h3>
     <div id="detailContent">Seleziona un sintomo per vedere i dettagli</div>
   </div>
 
 </div>
 
-<script src="https://cdn.jsdelivr.net/npm/litepicker/dist/bundle.js" defer></script>
-<script src="script.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/litepicker/dist/bundle.js"></script>
+<script src="script.js"></script>
 
 </body>
 </html>
