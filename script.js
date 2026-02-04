@@ -34,7 +34,7 @@ function saveData(data) {
   localStorage.setItem("dailySymptoms", JSON.stringify(data));
 }
 
-// Mostra sintomi del giorno
+// Mostra sintomi del giorno selezionato
 function showSymptoms() {
   if (!selectedDate) return;
 
@@ -45,7 +45,12 @@ function showSymptoms() {
 
   SYMPTOMS.forEach(symptom => {
     if (!data[selectedDate][symptom.name]) {
-      data[selectedDate][symptom.name] = { selected: false };
+      data[selectedDate][symptom.name] = {
+        selected: false,
+        intensity: 5,
+        frequency: 3,
+        notes: ""
+      };
     }
 
     const label = document.createElement("label");
@@ -54,9 +59,11 @@ function showSymptoms() {
     checkbox.type = "checkbox";
     checkbox.checked = data[selectedDate][symptom.name].selected;
 
+    // Cambia stato sintomo
     checkbox.addEventListener("change", () => {
       data[selectedDate][symptom.name].selected = checkbox.checked;
       saveData(data);
+      picker.draw(); // ridisegna il calendario per evidenziare i giorni
     });
 
     const span = document.createElement("span");
@@ -64,10 +71,17 @@ function showSymptoms() {
     span.style.cursor = symptom.details ? "pointer" : "default";
     span.style.color = symptom.details ? "blue" : "black";
 
+    // Evidenzia sintomo corrente
+    if (symptom.name === currentSymptom) {
+      span.classList.add("current-symptom");
+    }
+
+    // Mostra dettagli solo cliccando sul nome, non tocca checkbox
     if (symptom.details) {
       span.addEventListener("click", () => {
         currentSymptom = symptom.name;
         showDetails(symptom.name);
+        showSymptoms(); // aggiorna evidenziazione
       });
     }
 
@@ -86,15 +100,17 @@ function showDetails(symptomName) {
   const data = loadData();
   const details = data[selectedDate][symptomName];
 
+  currentSymptom = symptomName;
+
   detailContent.innerHTML = `
     <label>Intensità (0-10):
-      <input type="number" id="intensity" min="0" max="10" value="${details.intensity ?? 5}">
+      <input type="number" id="intensity" min="0" max="10" value="${details.intensity}">
     </label>
     <label>Frequenza (1-5):
-      <input type="number" id="frequency" min="1" max="5" value="${details.frequency ?? 3}">
+      <input type="number" id="frequency" min="1" max="5" value="${details.frequency}">
     </label>
     <label>Note:
-      <input type="text" id="notes" value="${details.notes ?? ""}">
+      <input type="text" id="notes" value="${details.notes}">
     </label>
   `;
 
@@ -102,12 +118,10 @@ function showDetails(symptomName) {
     details.intensity = +e.target.value;
     saveData(data);
   };
-
   document.getElementById("frequency").oninput = e => {
     details.frequency = +e.target.value;
     saveData(data);
   };
-
   document.getElementById("notes").oninput = e => {
     details.notes = e.target.value;
     saveData(data);
@@ -115,7 +129,7 @@ function showDetails(symptomName) {
 }
 
 // Inizializza Litepicker
-new Litepicker({
+const picker = new Litepicker({
   element: document.getElementById("calendar"),
   inlineMode: true,
   singleMode: true,
@@ -123,9 +137,14 @@ new Litepicker({
   setup: (picker) => {
     picker.on("selected", (date) => {
       selectedDate = date.format("DD-MM-YYYY");
-      currentSymptom = "";
       detailContent.textContent = "Seleziona un sintomo per vedere i dettagli";
       showSymptoms();
+
+      // Se c'è un sintomo corrente, mostra i dettagli
+      const data = loadData();
+      if (currentSymptom && data[selectedDate][currentSymptom]) {
+        showDetails(currentSymptom);
+      }
     });
   },
 

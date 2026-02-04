@@ -12,11 +12,6 @@
       padding: 20px;
     }
 
-    .highlight-day {
-      background-color: yellow !important;
-      border-radius: 50% !important;
-    }
-
     label {
       display: block;
       margin: 4px 0;
@@ -30,6 +25,19 @@
     #symptomsPanel, #detailPanel {
       border-left: 1px solid #ccc;
       padding-left: 10px;
+    }
+
+    /* Evidenzia i giorni con sintomi */
+    .litepicker .highlight-day {
+      background-color: #ffe08a !important;
+      border: 2px solid #ff9800 !important;
+      border-radius: 50% !important;
+    }
+
+    /* Sintomo corrente evidenziato */
+    .current-symptom {
+      font-weight: bold;
+      text-decoration: underline;
     }
   </style>
 </head>
